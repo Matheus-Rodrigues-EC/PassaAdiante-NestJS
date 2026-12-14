@@ -66,7 +66,7 @@ export class OrdersService {
       throw error;
     }
   }
-  
+
   async remove(id: string) {
     try {
       return await this.orderRepository.remove(id);
