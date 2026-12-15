@@ -28,6 +28,7 @@ O **Passe Adiante** é uma plataforma web desenvolvida para conectar doadores e 
 * [✨ Possíveis usos da nossa solução](./docs/possible-users-of-solution.md)
 * [🛠 Manual de Instalação](./docs/instalation-manual.md)
 * [🔁 Comandos Básicos do Git](./docs/basics-git-commands.md)
+* [📘 Exemplos de uso da API](./docs/docs-api-rest.md)
 * [⚙️ Integração Contínua](#integracao-continua)
 * [🧪 Testes](#-testes)
 * [🤝 Contribuição](#-contribuição)

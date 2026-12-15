@@ -1,8 +1,14 @@
-import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
+import {
+  Injectable,
+  HttpException,
+  HttpStatus,
+  NotFoundException,
+} from '@nestjs/common';
 // import JWTService from '..auth/jwt/jwt.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UsersRepository } from './users.repository';
+import { Prisma } from '../generated/prisma/client';
 
 @Injectable()
 export class UsersService {
@@ -28,14 +34,40 @@ export class UsersService {
   }
 
   async findOneUser(id: string) {
-    return await this.userRepository.findOne(id);
+    const user = await this.userRepository.findOne(id);
+
+    if (!user) {
+      throw new NotFoundException(`Usuário com ID "${id}" não encontrado.`);
+    }
+
+    return user;
   }
 
-  async updateUser(id: string, user: UpdateUserDto) {
-    return await this.userRepository.update(id, user);
+  async updateUser(id: string, updateUserDto: UpdateUserDto) {
+    try {
+      return await this.userRepository.update(id, updateUserDto);
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2025'
+      ) {
+        throw new NotFoundException(`Usuário com ID "${id}" não encontrado.`);
+      }
+      throw error;
+    }
   }
 
   async removeUser(id: string) {
-    return await this.userRepository.remove(id);
+    try {
+      return await this.userRepository.remove(id);
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2025'
+      ) {
+        throw new NotFoundException(`Usuário com ID "${id}" não encontrado.`);
+      }
+      throw error;
+    }
   }
 }
